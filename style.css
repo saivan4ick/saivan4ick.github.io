@@ -125,6 +125,68 @@ a {
 a:hover {
     text-decoration: none;
 }
+.socials-paragraph {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+    .hello-text {
+        font-size: 2rem;
+        margin-top: 6vh;
+        padding: 0 16px;
+    }
+    .about-me-title,
+    .projects-title,
+    .header-text,
+    .socials-title {
+        font-size: 1.5rem;
+    }
+    .about-me-div,
+    .projects-div,
+    .header-div,
+    .socials-div {
+        margin-left: 0;
+        padding: 0 16px;
+    }
+    .about-me-paragraph,
+    .header-paragraph,
+    .socials-paragraph {
+        font-size: 1.05rem;
+    }
+    .project-name {
+        font-size: 1.2rem;
+    }
+    .project-desc {
+        font-size: 0.95rem;
+    }
+    .social-link {
+        display: inline-block;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        vertical-align: bottom;
+    }
+    .buttons-container {
+        gap: 3px;
+        padding: 0 8px;
+    }
+    .buttons-container a {
+        flex: 0 1 auto;
+    }
+    .buttons-container img {
+        max-width: 100%;
+        height: auto;
+    }
+    #lastfm-widget {
+        max-width: calc(100% - 32px);
+    }
+    .site-footer {
+        padding: 0 12px;
+    }
+    .site-footer p {
+        line-height: 1.6;
+    }
+}
 
 .socials-icon {
     width: 20px;
@@ -169,7 +231,6 @@ a:hover {
     color: rgba(255, 255, 255, 0.8);
 }
 
-/* Last.fm Widget Styles */
 #lastfm-widget {
     margin: 20px auto;
     max-width: 320px;

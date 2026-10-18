@@ -1,9 +1,7 @@
-// Last.fm API Configuration
 const LASTFM_API_KEY = "a6b6e87cf0db994a58047c8a7a9519ba";
 const LASTFM_USERNAME = "saivan4ick";
 const LASTFM_URL = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&format=json&extended=true&api_key=${LASTFM_API_KEY}&limit=1&user=${LASTFM_USERNAME}`;
 
-// Fallback placeholder SVG
 const DEFAULT_COVER = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 24 24' fill='none' stroke='%238ba0ff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18V5l12-2v13'%3E%3C/path%3E%3Ccircle cx='6' cy='18' r='3'%3E%3C/circle%3E%3Ccircle cx='18' cy='16' r='3'%3E%3C/circle%3E%3C/svg%3E";
 
 async function fetchLastFmTrack() {
@@ -26,7 +24,6 @@ async function fetchLastFmTrack() {
     const isNowPlaying = Boolean(lastTrack["@attr"] && lastTrack["@attr"].nowplaying === "true");
     const isLoved = lastTrack.loved === "1";
 
-    // Date / Time formatting
     let timeText = "";
     if (isNowPlaying) {
       timeText = "Сейчас играет";
@@ -43,23 +40,20 @@ async function fetchLastFmTrack() {
       });
     }
 
-    // Cover Image (largest available)
     let coverUrl = DEFAULT_COVER;
     if (lastTrack.image && Array.isArray(lastTrack.image)) {
-      const images = [...lastTrack.image].reverse();
-      const foundImg = images.find(img => img["#text"] && img["#text"].trim() !== "");
+      const foundImg = [...lastTrack.image].reverse().find(img => img["#text"] && img["#text"].trim() !== "");
       if (foundImg) {
         coverUrl = foundImg["#text"];
       }
     }
 
-    // DOM Elements
-    const coverEl = document.getElementById("lastfm-cover") || document.getElementById("album-cover");
-    const trackEl = document.getElementById("lastfm-track") || document.getElementById("track");
-    const artistEl = document.getElementById("lastfm-artist") || document.getElementById("artist");
-    const dateEl = document.getElementById("lastfm-date") || document.getElementById("date");
-    const heartEl = document.getElementById("lastfm-heart") || document.getElementById("heart");
-    const statusEl = document.getElementById("lastfm-status") || document.getElementById("now-playing");
+    const coverEl = document.getElementById("lastfm-cover");
+    const trackEl = document.getElementById("lastfm-track");
+    const artistEl = document.getElementById("lastfm-artist");
+    const dateEl = document.getElementById("lastfm-date");
+    const heartEl = document.getElementById("lastfm-heart");
+    const statusEl = document.getElementById("lastfm-status");
     const widgetEl = document.getElementById("lastfm-widget");
 
     if (coverEl) {
@@ -100,24 +94,14 @@ async function fetchLastFmTrack() {
 
     if (widgetEl) {
       widgetEl.classList.remove("loading");
-      if (isNowPlaying) {
-        widgetEl.classList.add("is-now-playing");
-      } else {
-        widgetEl.classList.remove("is-now-playing");
-      }
+      widgetEl.classList.toggle("is-now-playing", isNowPlaying);
     }
-
-    console.log(
-      `Last.fm: ${trackName} by ${artistName} [${isNowPlaying ? "Now Playing" : timeText}]`
-    );
   } catch (error) {
-    console.error("Last.fm widget error:", error);
-    const trackEl = document.getElementById("lastfm-track") || document.getElementById("track");
+    const trackEl = document.getElementById("lastfm-track");
     if (trackEl) trackEl.textContent = "Не удалось загрузить трек";
   }
 }
 
-// Initial fetch and auto-refresh every 30 seconds
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", () => {
     fetchLastFmTrack();
